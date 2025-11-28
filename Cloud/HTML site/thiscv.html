@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My CV</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>How I Built This CV</h1>
+      <p>A Simple CV Hosted in Azure</p>
+      <!--<a href="https://github.com/calpol91/Portfolio">View Source Code</a> <br>-->
+      <a href="cwcv.html">← Back to CV</a>
+    </header>
+
+    <section class="summary">
+      <h2>Project Overview</h2>
+      <p>
+        I wanted a project that demonstates my skills in cloud engineering, while also being able to learn how various functions tied together. 
+        It needed to be more than setting up a VM or a dummy web app, 
+      </p>
+      <p>
+        While the CV itself is a basic, static HTML page, the underlying architecture is what I wanted to focus on. The HTML/CSS is hosted in an Azure Storage account, and has a CDN in front of it.
+        The visitor counter is stored in a Cosmos DB and 2 Azure Functions are used as the API to update and retrieve the visitor count. The whole project is on GitHub, and is deployed using GitHub Actions, which also includes
+        testing of the API using Cypress. Finally, I'm currently working on re-creating the whole project with Terraform so the whole infrastructure can be deployed as code.
+      </p>
+    </section>
+
+    <section class="experience">
+      <h2>The Frontend</h2>
+
+      <div class="job">
+        <h3>Frontend <span>HTML, CSS, JavaScript</span></h3>
+        <p><strong>Static Web Application</strong></p>
+        <ul>
+          <li>Basic HTML and CSS, with a JS Script to update the visitor count</li>
+          <li>Hosted in Azure blob storage account, with static web content enabled</li>
+          <li>CDN configured, to provide HTTPS, security, and reliability</li>
+          <li>Custom domain name pointed at Azure CDN endpoint</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Backend <span>Azure Functions (Python)</span></h3>
+        <p><strong>Serverless API</strong></p>
+        <ul>
+          <li>HTTP-triggered Azure Functions for visitor count operations</li>
+          <li>1 Function to update count, one to retrieve count</li>
+          <li>Count stored in CosmosDB, using Table API</li>
+          <li>CORS configuration for cross-origin requests</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>CICD Pipelines <span>Github Repo and Actions</span></h3>
+        <p><strong>Automatic Testing and Updating</strong></p>
+        <ul>
+          <li>All source code stored in my repo (currently private while work continues)</li>
+          <li>Updates to function app pushed to repo and tested using Cypress before being moved into production</li>
+          <li>Alerts on failed tests, with error logging</li>
+          <li>HTML and CSS updates pushed via separate workflow</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Infrastructure <span>Terraform</span></h3>
+        <p><strong>Infrastructure as Code (Work in Progress)</strong></p>
+        <ul>
+          <li>Terraform templates for reproducible infrastructure deployment</li>
+          <li>Azure Resource Group, Storage Account, and Function App provisioning</li>
+          <li>Automated deployment pipeline using GitHub Actions</li>
+          <li>Environment-specific configuration management</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="education">
+      <h2>Step-by-Step Implementation</h2>
+      <ul>
+        <li><strong>Step 1:</strong> Create the HTML structure with semantic elements</li>
+        <li><strong>Step 2:</strong> Style the CV with modern CSS (flexbox, grid, responsive design)</li>
+        <li><strong>Step 3:</strong> Develop Azure Functions in Python for visitor tracking</li>
+        <li><strong>Step 4:</strong> Set up Azure Table Storage for data persistence</li>
+        <li><strong>Step 5:</strong> Create Terraform infrastructure templates</li>
+        <li><strong>Step 6:</strong> Configure GitHub Actions for CI/CD deployment</li>
+        <li><strong>Step 7:</strong> Test the complete application end-to-end</li>
+        <li><strong>Step 8:</strong> Deploy to production and configure custom domain</li>
+      </ul>
+    </section>
+
+    <section class="skills">
+      <h2>Technologies Used</h2>
+      <ul class="grid-skills">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Python</li>
+        <li>Azure Functions</li>
+        <li>Azure Table Storage</li>
+        <li>Terraform</li>
+        <li>GitHub Actions</li>
+        <li>Azure Static Web Apps</li>
+        <li>CORS</li>
+      </ul>
+    </section>
+
+    <section class="experience">
+      <h2>Key Learning Outcomes</h2>
+
+      <div class="job">
+        <h3>Coding, Scripting, and IaC<span>Development</span></h3>
+        <p><strong>Modern Web Standards</strong></p>
+        <ul>
+          <li>Gained basic python skills </li>
+          <li>Working and troubleshooting workflows on Github Actions</li>
+          <li>Implementation of python in both testing and deployment workflows (Cypress)</li>
+          <li>Using Terraform/IaC to provision and manage cloud resources</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Cloud Development <span>Azure Platform</span></h3>
+        <p><strong>Serverless Architecture</strong></p>
+        <ul>
+          <li>Designing and implementing serverless functions</li>
+          <li>Creation of basic API to interact with databases</li>
+          <li>Understanding cloud security and authentication</li>
+          <li>Deploying multiple resources and tying them together</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>DevOps Practices <span>Automation & IaC</span></h3>
+        <p><strong>Modern Deployment Strategies</strong></p>
+        <ul>
+          <li>Infrastructure as Code with Terraform</li>
+          <li>CI/CD pipeline design and implementation</li>
+          <li>Version control and collaborative development</li>
+          <li>Environment management and configuration</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="summary">
+      <h2>Repository Structure</h2>
+      <p>
+        The project follows a clean, organized structure that separates concerns and makes it easy to understand and maintain:
+      </p>
+      <ul>
+        <li><strong>Root Files:</strong> HTML, CSS, and configuration files</li>
+        <li><strong>VisitorFunction/:</strong> Azure Functions code and configuration</li>
+        <li><strong>Terraform/:</strong> Infrastructure as Code templates</li>
+        <li><strong>cypress/:</strong> End-to-end testing automation</li>
+        <li><strong>.github/workflows/:</strong> CI/CD pipeline definitions</li>
+      </ul>
+    </section>
+
+    <div>
+      <span id="visitor-count">Loading...</span> visitors have viewed this guide - I haven't got to this yet....
+    </div>
+    
+   <!--<script>
+      // Reuse the same visitor counter functionality
+      const updateUrl = 'https://cvvisitcount-cvg2fjcnase7hfcs.ukwest-01.azurewebsites.net/api/UpdateVisitorCount';
+      const getUrl = 'https://cvvisitcount-cvg2fjcnase7hfcs.ukwest-01.azurewebsites.net/api/GetVisitorCount';
+
+      async function updateAndDisplayVisitorCount() {
+        try {
+          await fetch(updateUrl, { method: 'POST' });
+          const response = await fetch(getUrl);
+          const count = await response.text();
+          document.getElementById('visitor-count').textContent = count;
+        } catch (err) {
+          document.getElementById('visitor-count').textContent = 'Error';
+          console.error(err);
+        }
+      }
+
+      updateAndDisplayVisitorCount();
+    </script>-->
+
+  </div>
+</body>
+</html>

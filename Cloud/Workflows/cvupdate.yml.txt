@@ -1,0 +1,46 @@
+name: Deploy Static Website to Azure Storage
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - cwcv.html
+      - style.css
+      - thiscv.html
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Upload files to Azure Blob Storage
+      uses: azure/CLI@v1
+      with:
+        inlineScript: |
+          az storage blob upload \
+            --account-name ${{ secrets.AZURE_STORAGE_ACCOUNT_NAME }} \
+            --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+            --container-name '$web' \
+            --file ./cwcv.html \
+            --name cwcv.html \
+            --overwrite
+
+          az storage blob upload \
+            --account-name ${{ secrets.AZURE_STORAGE_ACCOUNT_NAME }} \
+            --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+            --container-name '$web' \
+            --file ./style.css \
+            --name style.css \
+            --overwrite
+
+            az storage blob upload \
+            --account-name ${{ secrets.AZURE_STORAGE_ACCOUNT_NAME }} \
+            --account-key ${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }} \
+            --container-name '$web' \
+            --file ./thiscv.html \
+            --name thiscv.html \
+            --overwrite

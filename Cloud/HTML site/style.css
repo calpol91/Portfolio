@@ -1,0 +1,82 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f9;
+  color: #333;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 40px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.05);
+  border-radius: 10px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+a {
+  color: #0078D7;
+  text-decoration: none;
+  font-weight: bold;
+}
+a:hover {
+  text-decoration: underline;
+  color:#0078D7
+}
+
+header h1 {
+  font-size: 2.5em;
+  margin-bottom: 5px;
+}
+
+header p {
+  color: #555;
+  font-size: 1.2em;
+}
+
+h2 {
+  border-bottom: 2px solid #0078D7;
+  padding-bottom: 5px;
+  margin-top: 40px;
+  color: #0078D7;
+}
+
+.job h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 5px;
+  font-size: 1.1em;
+}
+
+.job ul, .education ul, .skills ul {
+  padding-left: 20px;
+}
+
+.job ul li,
+.education ul li,
+.skills ul li {
+  margin-bottom: 8px;
+}
+
+.grid-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.grid-skills li {
+  background: #e1eaff;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+}

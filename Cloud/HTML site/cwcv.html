@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cloud Engineering CV - Callum Ward</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Callum Ward</h1>
+      <p>Cloud Engineering Career Transition</p>
+      <!--<a href="https://github.com/calpol91/Portfolio">GitHub Portfolio</a> <br>-->
+      <a href="thiscv.html">How I built this CV</a>
+    </header>
+
+    <section class="summary">
+      <h2>Professional Summary</h2>
+      <p>
+        Formerly an electrician, I transitioned into IT to build a long-term career in cloud engineering.
+        In my current role as an IT Support Technician, I’ve gained practical experience with cloud-based enterprise systems,
+        including Microsoft Azure, Intune, and Exchange Online, and have developed a strong foundation in supporting cloud-first environments.
+      </p>
+      <p>
+        I’m particularly passionate about infrastructure-as-code, automation, and scalable cloud solutions.
+        I’ve been actively upskilling through self-guided learning and hands-on labs, focusing on tools and concepts such as Terraform templates, PowerShell, virtual networking, identity management, and cloud security best practices.
+      </p>
+      <p>
+        Currently, I'm working on projects that involve deploying and managing cloud resources, automating workflows, and enhancing system reliability.
+        I’m also exploring containerization and DevOps workflows, including CI/CD pipelines and platforms like GitHub Actions.
+      </p>
+      <p>
+        My background in technical support has given me strong troubleshooting skills, customer-focused communication,
+        and a deep appreciation for operational reliability — all of which I’m eager to bring to a cloud engineering team.
+      </p>
+    </section>
+
+    <section class="experience">
+      <h2>Experience</h2>
+
+      <div class="job">
+        <h3>Kiwa UK – Harrogate <span>2024 – Current</span></h3>
+        <p><strong>IT Support Technician</strong></p>
+        <ul>
+          <li>Supported a hybrid infrastructure with both on-prem and cloud-based systems</li>
+          <li>Monitored device health, compliance, and security through Microsoft Intune</li>
+          <li>Contributed to a major cloud migration project, moving over 600 users from local Active Directory to a global Microsoft 365 tenant.</li>
+          <li>Administered Exchange Online, managing mailboxes, shared access, and distribution groups to support user collaboration</li>
+          <li>PowerShell script creation for automating routine tasks</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>EcoSpark Electrical – Self Employed <span>2018 – 2024</span></h3>
+        <p><strong>Owner – Electrical Contractor</strong></p>
+        <ul>
+          <li>Managed client relationships and daily business operations</li>
+          <li>Installed access control and CCTV systems, integrating with centralized, cloud-based monitoring and alerting solutions.</li>
+          <li>Installed and configured network infrastructure, ensuring seamless handover and clear documentation for client teams.</li>
+          <li>Provided basic software configuration and training for clients managing systems using browser or software based GUI's</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Tesla Security – Bradford <span>2016 – 2018</span></h3>
+        <p><strong>Electrician / Security Engineer</strong></p>
+        <ul>
+          <li>Installed and serviced fire and security systems (door access, CCTV, intruder alarms)</li>
+          <li>Worked in teams on large-scale security projects</li>
+          <li>Configured firewalls for remote access to security systems</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="education">
+      <h2>Education</h2>
+      <ul>
+        <li><strong>2024:</strong> Google IT Support Professional Certificate – Coursera</li>
+        <li><strong>2023:</strong> English GCSE (Grade 6) – Keighley College</li>
+        <li><strong>2011:</strong> Level 3 Electro-Technical Installation – Calderdale College</li>
+        <li><strong>2007:</strong> GCSEs in Maths, Science, ICT – Oakbank School</li>
+      </ul>
+    </section>
+
+    <section class="skills">
+      <h2>Expertise</h2>
+      <ul class="grid-skills">
+        <li>Windows</li>
+        <li>GitHub</li>
+        <li>GitHub Actions</li>
+        <li>Azure</li>
+        <li>Intune</li>
+        <li>Microsoft Exchange</li>
+        <li>Problem Solving</li>
+        <li>Microsoft 365</li>
+        <li>Networking</li>
+        <li>PowerShell</li>
+      </ul>
+    </section>
+<div>
+  <span id="visitor-count">Loading...</span> visitors
+</div>
+<script>
+  //DOuble check these if uploaded again 
+  const updateUrl = 'https://cvvisitcount-cvg2fjcnase7hfcs.ukwest-01.azurewebsites.net/api/UpdateVisitorCount';
+  const getUrl = 'https://cvvisitcount-cvg2fjcnase7hfcs.ukwest-01.azurewebsites.net/api/GetVisitorCount';
+
+  // Call the update function, then get the new count
+  async function updateAndDisplayVisitorCount() {
+    try {
+      // Update the visitor count (POST or GET depending on your function)
+      await fetch(updateUrl, { method: 'POST' });
+
+      // Get the updated count
+      const response = await fetch(getUrl);
+      const count = await response.json();
+
+      // Display the count
+      document.getElementById('visitor-count').textContent = count.visitor_count;
+    } catch (err) {
+      document.getElementById('visitor-count').textContent = 'Error';
+      console.error(err);
+    }
+  }
+
+  // Run on page load
+  updateAndDisplayVisitorCount();
+</script>
+
+
+  </div>
+</body>
+</html> 
